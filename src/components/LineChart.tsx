@@ -19,8 +19,8 @@ interface LineChartProps {
 
 const LineChart: React.FC<LineChartProps> = ({
   data,
-  width = 1000,
-  height = 400,
+  width = 50800,
+  height = 600,
   margin = { top: 50, right: 30, bottom: 50, left: 50 },
   seriesNames = ['Series 1', 'Series 2', 'Series 3'],
 }) => {
@@ -55,7 +55,9 @@ const LineChart: React.FC<LineChartProps> = ({
     const yScale = d3.scaleLinear().range([innerHeight, 0]);
 
     // محورها
-    const xAxis = d3.axisBottom(xScale).tickFormat(d3.format('d'));
+    const xAxis = d3.axisBottom(xScale)
+     .ticks(800)
+     .tickFormat(d3.format('d'));
     const yAxis = d3.axisLeft(yScale);
 
     // اضافه کردن عنوان نمودار
@@ -98,7 +100,7 @@ const LineChart: React.FC<LineChartProps> = ({
         .append('circle')
         .attr('cx', d => xScale(d[0]))
         .attr('cy', d => yScale(d[1]))
-        .attr('r', 1.5)
+        .attr('r', 1)
         .attr('fill', '#1f77b4');
     } else {
       // نمودار چند سری
